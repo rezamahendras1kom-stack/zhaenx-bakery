@@ -19,6 +19,7 @@
     <table class="table table-bordered align-middle">
       <thead class="table-light text-center">
         <tr>
+          <th>NO</th>
           <th>Gambar</th>
           <th>Nama</th>
           <th>Kategori</th>
@@ -28,8 +29,10 @@
         </tr>
       </thead>
       <tbody class="text-center">
+
         <% produk.forEach(p => { %>
           <tr>
+            <td><%= p.id %></td>
             <td>
               <% if (p.gambar) { %>
                 <img src="<%= imgUrl(p.gambar) %>" width="80" height="80"

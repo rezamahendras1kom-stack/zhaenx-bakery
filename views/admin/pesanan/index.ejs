@@ -3,9 +3,6 @@
 <div class="container-fluid px-4">
   <div class="row">
 
-
-<h2 class="mb-4">Kelola Pesanan</h2>
-
 <% if (success) { %>
   <div class="alert alert-success"><%= success %></div>
 <% } %>
@@ -13,6 +10,14 @@
 <% if (pesanan.length === 0) { %>
   <div class="alert alert-info">Belum ada pesanan.</div>
 <% } else { %>
+<!-- TOMBOL EXPORT INVOICE -->
+<div class="d-flex justify-content-between mb-3">
+  <h2 class="mb-0">Kelola Pesanan</h2>
+  <a href="/admin/pesanan/export/excel" class="btn btn-success">
+    📊 Export Excel
+  </a>
+</div>
+
   <div class="table-responsive bg-white">
     <table class="table align-middle">
       <thead class="table-light">
@@ -33,7 +38,7 @@
             <td class="text-center"><%= new Date(p.tanggal).toLocaleString('id-ID') %></td>
             <td class="text-center">Rp <%= p.total.toLocaleString('id-ID') %></td>
             <td class="text-center d-flex justify-content-center align-items-center">
-              <p class="w-50 text-white text-center m-0 px-2 py-1 rounded-3 bg-<%= p.status === 'selesai' ? 'success' : p.status === 'diproses' ? 'warning' : 'secondary' %>">
+              <p class="w-50 bg-<%= p.status === 'selesai' ? 'success' : p.status === 'diproses' ? 'warning' : 'dark text-light' %> text-center m-0 px-2 py-1 rounded-3">
                 <%= p.status %>
               </p>
             </td>

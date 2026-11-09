@@ -14,6 +14,7 @@
 
 <div class="col-lg-4">
 <a href="/pesanan" class="btn btn-sm btn-secondary mb-3">← Kembali ke Riwayat Pesanan</a>
+<a href="/pesanan/<%= pesanan.id %>/invoice" target="_blank" class="btn btn-sm btn-outline-warning mb-3">🖨️ Print Invoice</a>
 </div>
 
 <div class="card p-4" id="cardss">
@@ -21,11 +22,12 @@
 <div class="s d-flex">
   <p class="text mb-0 me-1">
     <%= new Date(pesanan.tanggal).toLocaleString('id-ID') %> —
-    Status:   <p class="text-center m-0 px-1 rounded-3 mb-0 bg-<%= pesanan.status === 'selesai' ? 'success' : pesanan.status === 'diproses' ? 'warning' : pesanan.status === 'dibatalkan' ? 'danger' : 'primary' %>">
+    Status:   <p class="text-center m-0 px-1 rounded-3 mb-0 bg-<%= pesanan.status === 'selesai' ? 'success' : pesanan.status === 'diproses' ? 'warning' : pesanan.status === 'dibatalkan' ? 'danger' : 'white text-info fw-bolder' %>">
     <%= pesanan.status %>
   </p>
   </p>
 </div>
+
 
   <hr>
 <% if (pesanan.status === 'pending') { %>

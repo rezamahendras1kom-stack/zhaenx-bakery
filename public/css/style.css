@@ -26,7 +26,7 @@
 }
 :root {
   --warna-text-steal: #e2e8f0;
-  --warna-cofe: #ad8926;
+  --warna-cofe: #b99124;
   --baground-hitam: #010101;
   --text-steal: #e2e8f0;
   --zx-grey-dark: #1f242d;
@@ -69,9 +69,8 @@ body {
   color: var(--warna-text-steal);
   font-family: "Viga", sans-serif;
 }
-#dropdownMenu li a{
+#dropdownMenu li a {
   font-size: 1rem;
-
 }
 .navbar {
   background-color: var(--baground-hitam);
@@ -105,6 +104,9 @@ body {
   margin: 0;
   padding: 0;
   transition: all 0.3s ease;
+  font-family: "Pattaya", sans-serif;
+}
+#headerinvoice .brand{
   font-family: "Pattaya", sans-serif;
 }
 .navbar-brand:hover {
@@ -348,7 +350,13 @@ small {
   border-radius: 12px;
   padding: 0;
   border: 2px solid var(--text-steal);
+  transition: all 0.3s ease;
 }
+#produk .card:hover {
+  transform: translateY(-15px) scale(1.08);
+  border: 2px solid var(--warna-cofe);
+}
+
 #produk .card-body {
   border-radius: 12px;
   background: var(--text-steal);
@@ -499,4 +507,12 @@ section#regis {
 #detailkue .card img {
   border: 3px solid var(--warna-cofe);
   border-radius: 15px;
+}
+
+#menukue .card-body h5 {
+  font-size: 1rem;
+}
+
+#menukue .card-body p {
+  color: var(--zx-blue-dark);
 }

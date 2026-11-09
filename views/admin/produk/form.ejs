@@ -71,11 +71,8 @@
     </div>
 
       <% if (produk && produk.gambar) { %>
-        <div class="mt-2">
-          <img src="/uploads/<%= produk.gambar %>" width="120" style="border-radius:6px;">
-          <small class="text-muted d-block mt-1">
-            <%= produk.gambar.startsWith('http') ? '🌐 URL eksternal' : '📁 File upload' %>
-          </small>
+        <div class="mt-2 d-flex mb-3">
+          <img src="<%= produk.gambar %>" width="120" style="border-radius:6px;">
         </div>
       <% } %>
    

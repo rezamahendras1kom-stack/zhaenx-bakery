@@ -200,3 +200,83 @@ exports.cancel = async (req, res) => {
     conn.release();
   }
 };
+
+// ===== ADMIN: EXPORT EXCEL =====
+exports.exportExcel = async (req, res) => {
+  try {
+    const ExcelJS = require('exceljs');
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet('Pesanan');
+
+    // Header kolom
+    sheet.columns = [
+      { header: 'ID', key: 'id', width: 10 },
+      { header: 'Pemesan', key: 'user_nama', width: 25 },
+      { header: 'Email', key: 'user_email', width: 30 },
+      { header: 'Tanggal', key: 'tanggal', width: 22 },
+      { header: 'Total', key: 'total', width: 15 },
+      { header: 'Diskon', key: 'diskon', width: 15 },
+      { header: 'Status', key: 'status', width: 15 },
+    ];
+
+    // Style header
+    sheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+    sheet.getRow(1).fill = {
+      type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF59E0B' }
+    };
+
+    const [rows] = await db.query(`
+      SELECT p.id, u.nama AS user_nama, u.email AS user_email,
+             p.tanggal, p.total, p.diskon, p.status
+      FROM pesanan p
+      JOIN users u ON p.user_id = u.id
+      ORDER BY p.tanggal DESC
+    `);
+
+    rows.forEach(r => {
+      sheet.addRow({
+        id: r.id,
+        user_nama: r.user_nama,
+        user_email: r.user_email,
+        tanggal: new Date(r.tanggal).toLocaleString('id-ID'),
+        total: r.total,
+        diskon: r.diskon || 0,
+        status: r.status
+      });
+    });
+
+    // Format kolom uang
+    sheet.getColumn('total').numFmt = '"Rp"#,##0';
+    sheet.getColumn('diskon').numFmt = '"Rp"#,##0';
+
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename=pesanan-${Date.now()}.xlsx`);
+    await workbook.xlsx.write(res);
+    res.end();
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Export error: ' + err.message);
+  }
+};
+
+// ===== USER: HALAMAN INVOICE (PRINTABLE) =====
+exports.invoice = async (req, res) => {
+  try {
+    const [p] = await db.query(
+      'SELECT p.*, u.nama AS user_nama, u.email AS user_email FROM pesanan p JOIN users u ON p.user_id = u.id WHERE p.id = ?',
+      [req.params.id]
+    );
+    if (p.length === 0) return res.redirect('/pesanan');
+
+    const [detail] = await db.query(`
+      SELECT d.*, pr.nama FROM detail_pesanan d
+      JOIN produk pr ON d.produk_id = pr.id
+      WHERE d.pesanan_id = ?
+    `, [req.params.id]);
+
+    res.render('pesanan/invoice', { pesanan: p[0], detail, layout: false });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Error: ' + err.message);
+  }
+};
