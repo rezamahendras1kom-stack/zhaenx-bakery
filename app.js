@@ -33,12 +33,18 @@ app.use(express.static(path.join(__dirname, "public")));
 // Menyimpan data login user & keranjang belanja
 // HARUS dipasang SEBELUM route manapun yang akses req.session
 // ============================================================================
+app.set('trust proxy', 1);
 app.use(
   session({
     secret: process.env.SESSION_SECRET, // kunci enkripsi cookie session
     resave: false, // jangan simpan ulang kalau tidak berubah
     saveUninitialized: false, // jangan bikin session untuk user yang belum login
+    proxy: true, // <- biarkan Express percaya pada X-Forwarded-Proto
+
     cookie: {
+      maxAge: 1000 * 60 * 60 * 2,
+      secure: 'auto', // otomatis HTTPS di Railway, HTTP saat lokal
+      sameSite: 'lax',
       maxAge: 1000 * 60 * 60 * 2, // session expired dalam 2 jam
       httpOnly: true, // cookie tidak bisa diakses JavaScript (anti XSS)
     },
