@@ -29,7 +29,7 @@
   <div class="col-md-3">
     <div class="card p-3" id="cardss">
       <p class="mb-1 small">Pendapatan (selesai)</p>
-      <h2 class="mb-0 text-warning">Rp <%= stats.pendapatan.toLocaleString('id-ID') %></h2>
+      <h2 class="mb-0 text-warning">Rp <%= Number(stats.pendapatan || 0).toLocaleString('id-ID') %></h2>
     </div>
   </div>
 </div>
